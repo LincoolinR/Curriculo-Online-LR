@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Currículo Online</title>
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+<!-- Botão que ativa/desativa o modo escuro -->
+<button class="tema-btn" onclick="trocarTema()">
+    🌙 Alternar Tema
+</button>
+
+<!-- Container principal do currículo -->
+<div class="curriculo">
+
+    <!-- Título principal do currículo -->
+    <h1 class="titulo-principal">Currículo Online</h1>
+
+    <!-- Seção: Sobre mim -->
+    <div class="sobre-mim">
+        <h3>SOBRE MIM</h3>
+        <div class="bloco">
+            <!-- Informações pessoais -->
+            <p>Olá, me chamo Lincoolin Rwan.</p>
+            <p>Tenho 31 anos, moro em Juazeiro - BA.</p>
+            <p>Gosto de esporte, tecnologia e leitura.</p>
+        </div>
+    </div>
+
+    <!-- Seção: Formação -->
+    <section>
+        <h3>FORMAÇÃO</h3>
+        <div class="bloco">
+            <p>Nivel Superior: Cursando. Centro Universitário Internacional-EAD./ 2030</p>
+            <p>Ensino medio completo: Colégio da Policia Militar Alfredo Vianna/2015 </p>
+        </div>
+    </section>
+
+    <!-- Seção: Portfólio -->
+    <section>
+        <h3>PORTFÓLIO</h3>
+        <div class="bloco">
+            <span>• HTML</span><br>
+            <span>• CSS</span><br>
+            <span>• JavaScript</span>
+        </div>
+    </section>
+
+    <!-- Seção: Contato -->
+    <section>
+        <h3>CONTATO</h3>
+        <div class="bloco">
+            <span>📞 Fone: (87) 98862-8268</span><br>
+            <span>📧 E-mail: lincoolinrwan02@gmail.com</span><br>
+            <span>🔗 LinkedIn: lincoolin-rwan-bb69a4255/</span>
+        </div>
+    </section>
+
+    <!-- Seção: Habilidades -->
+    <section>
+        <h3>HABILIDADES</h3>
+        <div class="bloco">
+            <ul>
+                <li>Desenvolvimento Web</li>
+                <li>Linguagem de Programação</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Seção: Formulário de contato -->
+    <section>
+        <h3>INFORMAÇÕES ADICIONAIS</h3>
+        <div class="bloco">
+            <ul>
+                <li>Idiomas: Inglês Intermediário</li>
+            </ul>
+
+            <!-- Formulário simples de contato -->
+            <table>
+                <tr>
+                    <th><label for="nome">Nome:</label></th>
+                    <td><input type="text" id="nome"></td>
+                </tr>
+
+                <tr>
+                    <th><label for="email">E-mail:</label></th>
+                    <td><input type="email" id="email"></td>
+                </tr>
+
+                <tr>
+                    <th><label for="msg">Mensagem:</label></th>
+                    <td><textarea id="msg" rows="5"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>
+                        <!-- Botão que envia o formulário -->
+                        <button onclick="enviarFormulario()">ENVIAR</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+
+    /* Alterna entre modo claro e escuro */
+    function trocarTema(){
+        document.body.classList.toggle("dark");
+    }
+
+    /* Função de validação e envio do formulário */
+    function enviarFormulario(){
+
+        let nome = document.getElementById("nome").value;
+        let email = document.getElementById("email").value;
+        let mensagem = document.getElementById("msg").value;
+
+        /* Validação: impede envio se campos estiverem vazios */
+        if(nome === "" || email === "" || mensagem === ""){
+            alert("Por favor, preencha todos os campos!");
+        } else {
+
+            /* Abre nova janela com os dados enviados */
+            let novaJanela = window.open("", "_blank");
+
+            novaJanela.document.write(`
+                <html lang="pt-BR">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Mensagem Enviada</title>
+                    <style>
+                        body{
+                            font-family: Arial;
+                            background: #f4f4f4;
+                            padding: 40px;
+                        }
+                        .box{
+                            background: white;
+                            max-width: 600px;
+                            margin: auto;
+                            padding: 30px;
+                            border-radius: 12px;
+                            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                        }
+                        h1{
+                            color: #0d47a1;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="box">
+                        <h1>Mensagem Enviada com Sucesso!</h1>
+                        <p><strong>Nome:</strong> ${nome}</p>
+                        <p><strong>E-mail:</strong> ${email}</p>
+                        <p><strong>Mensagem:</strong> ${mensagem}</p>
+                    </div>
+                </body>
+                </html>
+            `);
+
+            /* Limpa os campos após envio */
+            document.getElementById("nome").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("msg").value = "";
+        }
+    }
+
+</script>
+
+</body>
+</html>
